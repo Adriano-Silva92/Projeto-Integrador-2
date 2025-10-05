@@ -1,4 +1,5 @@
-# fly.toml app configuration file generated for juu73 on 2025-04-16T20:12:14-03:00
+
+#fly.toml app configuration file generated for juu73 on 2025-04-16T20:12:14-03:00
 
 app = 'technikpi'
 primary_region = 'gru'
@@ -21,3 +22,6 @@ primary_region = 'gru'
 
 [env]
 DJANGO_ENV = "prod"
+
+[deploy]
+  release_command = "sh -c 'python manage.py migrate && python manage.py collectstatic --noinput'"
